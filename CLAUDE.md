@@ -259,9 +259,10 @@ session on 11 Nov 2026, 7 PM IST. Its buttons default to `https://rzp.io/rzp/11:
 with its Online Link, or else Link. Its price, ₹1,111, is written in the page and must
 match the Razorpay page; a Price in that sheet row overrides it.
 
-**`vision-boarding-2027.html`** (`/vision-boarding-2027`) is the "12/12: Vision Board and
-Theta Visualisation Workshop", in person on Sat 12 Dec 2026, 11 AM to 12.30 PM, at Brindavan
-Terraces, Chembur. It started life as `12-12.html`; `vercel.json` redirects `/12-12` to it,
+**`vision-boarding-2027.html`** (`/vision-boarding-2027`) is the "Vision Board and Theta
+Visualisation Workshop", in person on Sat 19 Dec 2026, 11 AM to 12.30 PM, at Brindavan
+Terraces, Chembur. It was first planned for 12/12 and started life as `12-12.html`; the 12/12
+framing was dropped when it moved to the 19th. `vercel.json` redirects `/12-12` to it,
 since that link may already have been shared. Its price, ₹3,000, is written in the page. Its
 buttons default to `https://pages.razorpay.com/Visionboarding` (a payment link, golden rule
 1); the Events sheet row whose Page is `vision-boarding-2027` (or `12-12`) overrides it
