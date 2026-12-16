@@ -283,6 +283,18 @@ meditation Devika recorded), the page she links from Instagram. Its download but
 the Guides sheet row whose Page is `teba-reset`, through `guideButton()`, taking the File
 (or Link) column; until that row has a usable link, the buttons ask by email.
 
+**The download is gated by a short form** (name, email, WhatsApp number, a required consent
+box). It posts to `api/leads.js`, which writes the person to a **"Leads" tab** of the same
+Bookings Google Sheet through the Apps Script web app (`record_lead` in
+`sheets/bookings-webapp.gs`, reusing `BOOKINGS_SHEET_URL` / `BOOKINGS_SHEET_SECRET`). One row
+per person per guide (`source`, e.g. `teba-reset`). If the sheet cannot be written, the
+person still gets the download and the error is only logged, so the gate never costs a
+reader. A 10-digit number with no country code is taken as Indian (+91). The page
+remembers a completed form in `localStorage` and skips straight to the download on a
+return visit. `privacy.html` describes this collection; keep the two in step. Until
+Devika re-pastes the updated `.gs` (as a new version of the existing deployment) and
+runs `setup()`, `record_lead` does not exist on her copy and leads are not saved.
+
 ## Booking automation
 
 After a Razorpay payment, Razorpay redirects the customer straight to `api/book.js`,

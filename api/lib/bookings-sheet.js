@@ -55,8 +55,15 @@ function recordCancellation(fields) {
   return callSheet('record_cancellation', fields);
 }
 
+/* Called from api/leads.js when someone asks for a free guide. Goes to
+   the "Leads" tab of the same sheet, not the Bookings tab. */
+function recordLead(fields) {
+  return callSheet('record_lead', fields);
+}
+
 module.exports = {
   upsertPayment,
   recordBooking,
-  recordCancellation
+  recordCancellation,
+  recordLead
 };

@@ -594,6 +594,26 @@ body.doc{background:#100D0C;color:var(--cream)}
 .devi .rvgrid{margin-top:22px}
 .devi .close{text-align:center;border-bottom:0}
 .devi .close .go{margin-top:8px}
+/* The name / email / WhatsApp form on the free guide pages (teba-reset). */
+.devi .leadform{max-width:420px;margin:30px auto 0;display:grid;gap:14px;text-align:left}
+.devi .leadform[hidden]{display:none}
+.devi .leadform .formhead{margin:0 0 4px;text-align:center;font-size:15px;color:rgba(240,236,220,.86)}
+.devi .leadform label{display:flex;flex-direction:column;gap:6px}
+.devi .leadform .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(240,236,220,.68)}
+.devi .leadform input{font:inherit;font-size:15px;color:var(--cream);background:rgba(240,236,220,.05);
+  border:1px solid rgba(240,236,220,.22);border-radius:3px;padding:12px 14px;width:100%}
+.devi .leadform input:focus{outline:none;border-color:var(--accent)}
+.devi .leadform .consent{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;
+  color:rgba(240,236,220,.78)}
+.devi .leadform .consent input{width:18px;height:18px;flex:none;margin-top:2px;padding:0;accent-color:var(--accent)}
+.devi .leadform button{justify-self:center;margin-top:6px;cursor:pointer}
+.devi .leadform button:disabled{opacity:.6;cursor:default}
+.devi .leadform .formnote{margin:0;min-height:1.2em;text-align:center;font-size:13px;color:#E2A0A0}
+.devi .leadform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.devi .ready{margin-top:30px}
+.devi .ready[hidden]{display:none}
+.devi .ready .lead{text-align:center}
 /* A long list of short items (e.g. the Meditation Club's special events)
    set in two columns so it does not run down the page. */
 .devi ul.checklist.cols{grid-template-columns:1fr 1fr;column-gap:24px}

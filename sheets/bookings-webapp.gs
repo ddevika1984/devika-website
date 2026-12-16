@@ -33,6 +33,13 @@
    opens a ready-written reminder. Lapsed rows are also coloured red.
    Each person is emailed about once per payment, not every day.
 
+   Leads: the free guide pages (e.g. /teba-reset) ask for a name, email
+   and WhatsApp number before the download. Those land in a second tab,
+   "Leads", which setup() also creates: submitted_at | name | email |
+   whatsapp | source | consent | followup_status | notes. One row per
+   person per guide; asking again updates the same row. followup_status
+   and notes are yours to fill in by hand (e.g. "emailed 3 Jan").
+
    When updating an already-deployed copy of this script, copy the
    existing SHARED_SECRET value out first and put it back after pasting,
    then Deploy -> Manage deployments -> pencil -> Version: New version.
@@ -51,6 +58,12 @@ var REMIND_DAYS_BEFORE = 3;
    the end of every long month. */
 var LAPSE_GRACE_DAYS = 3;
 var RENEW_URL = 'https://www.drdevikawellness.space/meditation-club';
+
+var LEADS_SHEET = 'Leads';
+var LEAD_COLUMNS = [
+  'submitted_at', 'name', 'email', 'whatsapp', 'source', 'consent',
+  'followup_status', 'notes'
+];
 
 var COLUMNS = [
   'payment_id', 'reference_id', 'product_name', 'customer_name',
@@ -80,6 +93,56 @@ function sheet_() {
    prompt, which has to be accepted before the Web App can write anything. */
 function setup() {
   sheet_();
+  leadsSheet_();
+}
+
+/* The Leads tab, built the same way as the Bookings one: created if
+   missing, with any missing header added to row 1. */
+function leadsSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var s = ss.getSheetByName(LEADS_SHEET) || ss.insertSheet(LEADS_SHEET);
+  var last = s.getLastColumn();
+  var have = last ? s.getRange(1, 1, 1, last).getValues()[0].map(function (h) { return String(h).trim(); }) : [];
+  var missing = LEAD_COLUMNS.filter(function (c) { return have.indexOf(c) === -1; });
+  if (missing.length) s.getRange(1, last + 1, 1, missing.length).setValues([missing]);
+  return s;
+}
+
+/* One row per person per guide: someone who fills the form twice gets
+   their row updated rather than a duplicate. The WhatsApp number is
+   written with a leading apostrophe so Sheets keeps the "+" and does not
+   turn it into a number. */
+function recordLead_(body) {
+  var s = leadsSheet_();
+  var map = headerMap_(s);
+  var email = String(body.email || '').trim().toLowerCase();
+  var source = String(body.source || '').trim();
+  var rowNum = -1;
+  if (email && s.getLastRow() > 1) {
+    var values = s.getRange(2, 1, s.getLastRow() - 1, s.getLastColumn()).getValues();
+    for (var i = 0; i < values.length; i++) {
+      if (String(values[i][map['email']]).trim().toLowerCase() === email &&
+          String(values[i][map['source']]).trim() === source) { rowNum = i + 2; break; }
+    }
+  }
+  var fields = {
+    submitted_at: new Date(),
+    name: body.name || '',
+    email: email,
+    whatsapp: body.whatsapp ? "'" + body.whatsapp : '',
+    source: source,
+    consent: body.consent ? 'yes' : 'no'
+  };
+  if (rowNum === -1) {
+    var row = new Array(s.getLastColumn()).fill('');
+    Object.keys(fields).forEach(function (k) { if (map[k] !== undefined) row[map[k]] = fields[k]; });
+    s.appendRow(row);
+  } else {
+    Object.keys(fields).forEach(function (k) {
+      if (map[k] !== undefined) s.getRange(rowNum, map[k] + 1).setValue(fields[k]);
+    });
+  }
+  return { ok: true };
 }
 
 function headerMap_(sheet) {
@@ -422,6 +485,7 @@ function doPost(e) {
     case 'record_booking': return jsonOut_(recordBooking_(body));
     case 'record_cancellation': return jsonOut_(recordCancellation_(body));
     case 'mark_followup_sent': return jsonOut_(markFollowupSent_(body));
+    case 'record_lead': return jsonOut_(recordLead_(body));
     default: return jsonOut_({ error: 'unknown action' });
   }
 }

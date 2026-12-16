@@ -33,7 +33,7 @@
     <h1>The TEBA Reset</h1>
     <p class="sub">Find the pattern you are stuck in, and rewire it.</p>
 
-    <div class="shot portrait">
+    <div class="shot portrait" style="max-width:260px;margin-top:24px">
       <img src="images/selfhelp.webp" alt="Dr. Devika Kamat writing in a journal" decoding="async">
       <span class="warm"></span>
     </div>
@@ -43,8 +43,23 @@
       Worksheet &middot; Guided meditation
     </div>
 
-    <div class="go">
+    <form class="leadform" id="get" data-lead novalidate>
+      <p class="formhead">Tell me where to send updates, and the guide is yours.</p>
+      <label><span class="k">Your name</span><input name="name" autocomplete="name" required></label>
+      <label><span class="k">Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label><span class="k">WhatsApp number</span><input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="consent" required>
+        <span>Send me the guide, and updates about the TEBA masterclass, by email and WhatsApp. I can unsubscribe any time.</span></label>
+      <button class="pill solid" type="submit"><span>Get the free guide</span></button>
+      <p class="formnote" data-msg aria-live="polite"></p>
+    </form>
+
+    <div class="ready" data-ready hidden>
+      <p class="lead" data-thanks>Thank you. Your guide is ready.</p>
+      <div class="go">
       <a class="pill solid" data-get href="mailto:info@drddevikakamat.com?subject=The%20TEBA%20Reset%20guide"><span>Ask for the free guide</span></a>
+      </div>
     </div>
   </div>
 
@@ -79,7 +94,7 @@
   <section class="close">
     <p class="lead">It's free. Download it, find a quiet corner, and begin.</p>
     <div class="go">
-      <a class="pill solid" data-get href="mailto:info@drddevikakamat.com?subject=The%20TEBA%20Reset%20guide"><span>Ask for the free guide</span></a>
+      <a class="pill solid" href="#get" data-jump><span>Get the free guide</span></a>
     </div>
     <p style="margin-top:34px">Want to go deeper with me?</p>
     <div class="go" style="margin-top:12px">
@@ -101,11 +116,69 @@
 
 <script src="assets/detail.js"></script>
 <script>
-/* The PDF lives in the Guides sheet, on the row whose Page column says
-   teba-reset (its File column, or Link), so it can be replaced without
-   touching this page. Until that row has a usable link, the buttons ask
-   by email. */
+/* Two steps. The form saves the person's name, email and WhatsApp number
+   through /api/leads (to the Leads tab of the Bookings sheet), then the
+   download appears. Someone who has already filled it in on this device
+   goes straight to the download next time.
+
+   The PDF itself lives in the Guides sheet, on the row whose Page column
+   says teba-reset (its File column, or Link), so it can be replaced
+   without touching this page. Until that row has a usable link, the
+   download button asks by email. */
 (function(){
+  var KEY='lead:teba-reset';
+  var form=document.querySelector('[data-lead]');
+  var ready=document.querySelector('[data-ready]');
+  var msg=form.querySelector('[data-msg]');
+
+  function remembered(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+  function remember(v){ try{ localStorage.setItem(KEY,JSON.stringify(v)); }catch(e){} }
+
+  function showReady(name){
+    form.hidden=true; ready.hidden=false;
+    if(name) ready.querySelector('[data-thanks]').textContent='Thank you, '+name.split(' ')[0]+'. Your guide is ready.';
+    document.querySelectorAll('[data-jump]').forEach(function(a){
+      a.querySelector('span').textContent='Download the free guide';
+    });
+  }
+
+  var prior=remembered();
+  if(prior) showReady(prior.name);
+
+  /* The button at the bottom scrolls up to the form, or, once the form
+     is done, works as the download button itself. */
+  document.querySelectorAll('[data-jump]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(ready.hidden) return;
+      var d=ready.querySelector('[data-get]');
+      if(d){ e.preventDefault(); d.click(); }
+    });
+  });
+
+  var SAY={name:'Please add your name.',email:'Please check your email address.',
+    whatsapp:'Please check your WhatsApp number, including the country code.',
+    consent:'Please tick the box so I can send you the guide and updates.'};
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=form.elements;
+    var data={name:f.name.value.trim(),email:f.email.value.trim(),whatsapp:f.whatsapp.value.trim(),
+      consent:f.consent.checked,website:f.website.value,source:'teba-reset'};
+    if(!data.name){ msg.textContent=SAY.name; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)){ msg.textContent=SAY.email; return; }
+    if(data.whatsapp.replace(/\D/g,'').length<8){ msg.textContent=SAY.whatsapp; return; }
+    if(!data.consent){ msg.textContent=SAY.consent; return; }
+    var btn=form.querySelector('button'); btn.disabled=true; msg.textContent='One moment...';
+    fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(r){
+        if(!r.ok && r.j && SAY[r.j.error]){ msg.textContent=SAY[r.j.error]; btn.disabled=false; return; }
+        remember({name:data.name}); showReady(data.name);
+      })
+      /* If saving fails outright, they still get the guide. */
+      .catch(function(){ remember({name:data.name}); showReady(data.name); });
+  });
+
   load('/api/guides','content/guides.json').then(function(rows){
     var row=(rows||[]).filter(function(r){
       return /(^|\/)teba-reset\/?$/i.test(ownPage(r));
