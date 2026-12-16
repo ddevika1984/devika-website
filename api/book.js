@@ -34,10 +34,30 @@
    ------------------------------------------------------------------ */
 
 const { productFor, bookingUrl } = require('./lib/products.js');
+const { markGift } = require('./lib/bookings-sheet.js');
 
 module.exports = async (req, res) => {
   const { p, razorpay_payment_id: paymentId } = req.query || {};
   const product = p ? productFor(String(p)) : null;
+
+  /* Gift vouchers: record the payment as a gift (the amount alone would
+     file it as an ordinary Monthly membership), then hand over to the
+     voucher page, whose code is the Razorpay payment id. A sheet failure
+     never stops the buyer getting their voucher. */
+  if (product && product.gift) {
+    const id = /^pay_[A-Za-z0-9]+$/.test(String(paymentId || '')) ? String(paymentId) : '';
+    if (id) {
+      try {
+        await markGift({ payment_id: id, reference_id: product.key, product_name: product.name });
+      } catch (err) {
+        console.error('gift not marked:', err.message, id);
+      }
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.statusCode = 302;
+    res.setHeader('Location', '/gift-voucher' + (id ? '?code=' + encodeURIComponent(id) : ''));
+    return res.end();
+  }
   const link = product ? bookingUrl(product, { paymentId }) : '';
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

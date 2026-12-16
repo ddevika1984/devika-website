@@ -416,6 +416,25 @@ above). Each Payment Page's Redirect URL needs setting in Razorpay accordingly
   It charges the same ₹1,198 every ~30 days on its own. Redirect URL:
   `https://<site>/api/book?p=meditation-annual`.
 
+- **"Gift a month" is a one-month gift voucher**, also ₹1,198 (Devika's choice, though it
+  collides with Monthly), valid 3 months from purchase, the recipient's month starting when
+  they join. It is a third option on the homepage picker (`gift`, with `label:"Gift a month"`)
+  and a third plan card (`#gift`) on `meditation-club.html`. **Until Devika creates its
+  Payment Page, both buttons are a WhatsApp enquiry**; then point both at it. That Payment
+  Page's Redirect URL must be `https://<site>/api/book?p=meditation-gift`: `api/book.js` sees
+  `product.gift`, calls `mark_gift` on the Bookings sheet with the Razorpay payment id, and
+  302s to `/gift-voucher?code=<payment id>`. `gift-voucher.html` (noindex) lets the buyer type
+  who it is for, who it is from and a message, draws the voucher on a canvas (logo, name,
+  "One month of The Meditation Club", the code, "valid until" = first visit + 3 months, kept in
+  `localStorage`), and downloads or shares it as a PNG. **The voucher code is the Razorpay
+  payment id**, so Devika checks any code in Razorpay or the Bookings sheet before adding
+  someone; the page itself proves nothing. Because the amount says Monthly, the webhook
+  first files a gift as `meditation-monthly`; `mark_gift` rewrites that row to
+  `reference_id` `meditation-gift`, status `gift`, no `paid_through`, and `upsertPayment_`
+  keeps it a gift whichever arrives first. `checkMemberships()` skips gift rows, so a buyer
+  is never reported lapsed for a voucher. Recipients' own months are not tracked
+  automatically.
+
 **Why amount-matching can't tell them apart, and what does instead**: a subscription
 charge's webhook payload carries a `subscription` entity alongside `payment`; a one-time
 Payment Page payment never has one. `api/webhooks/razorpay.js` checks for that first -

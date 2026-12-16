@@ -111,7 +111,7 @@ var CH = [
      so it is unmissable which option auto-charges and which does not -
      both cost the same ₹1,198, so the price alone does not say. */
   picker:{
-    groups:[{key:"plan",opts:[["monthly","Monthly"],["annual","Auto-renew"]]}],
+    groups:[{key:"plan",opts:[["monthly","Monthly"],["annual","Auto-renew"],["gift","Gift"]]}],
     prices:{
       monthly:{
         price:"₹1,198",
@@ -122,6 +122,14 @@ var CH = [
         price:"₹1,198/month",
         sub:"Subscription. ₹1,198 is charged on the day you join, then on the same date every month until you cancel.",
         href:"https://rzp.io/rzp/RNKAxkAi"
+      },
+      /* Gift voucher: a WhatsApp enquiry until the gift Payment Page
+         exists, then its link here and in meditation-club.html. */
+      gift:{
+        price:"₹1,198",
+        sub:"A one-month voucher to give to someone, or yourself. Valid for 3 months; their month starts the day they join.",
+        label:"Gift a month",
+        href:"https://wa.me/919324452512?text=Hi%20Dr.%20Devika%2C%20I%27d%20like%20to%20gift%20a%20month%20of%20The%20Meditation%20Club."
       }
     }
   }}

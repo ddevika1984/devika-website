@@ -108,6 +108,23 @@ const PRODUCTS = {
     sessionsTotal: 0,
     membership: { durationDays: 30 },
     whatsappGroup: 'https://chat.whatsapp.com/D4QZ0xrQFtpKXCrj5Lsu8C?mode=gi_t'
+  },
+  /* A one-month Meditation Club gift voucher. Priced the same ₹1,198 as
+     Monthly at Devika's choice, so the amount cannot tell the two apart,
+     and productForAmount(1198) still answers meditation-monthly (it takes
+     the first match, which is why this entry must stay below it). What
+     marks a payment as a gift instead is the redirect: the gift Payment
+     Page sends the buyer to /api/book?p=meditation-gift, which records
+     the payment id as a gift in the Bookings sheet (mark_gift) and then
+     shows the voucher page, /gift-voucher, whose code is that payment id.
+     No membership here: the recipient's month starts when they redeem,
+     which Devika handles by hand. */
+  'meditation-gift': {
+    amount: 1198,
+    name: 'Meditation Club gift voucher (1 month)',
+    calendlyUrl: '',
+    sessionsTotal: 0,
+    gift: { validMonths: 3 }
   }
 };
 

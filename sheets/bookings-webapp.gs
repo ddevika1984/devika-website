@@ -59,6 +59,8 @@ var REMIND_DAYS_BEFORE = 3;
 var LAPSE_GRACE_DAYS = 3;
 var RENEW_URL = 'https://www.drdevikawellness.space/meditation-club';
 
+var GIFT_KEY = 'meditation-gift';
+
 var LEADS_SHEET = 'Leads';
 var LEAD_COLUMNS = [
   'submitted_at', 'name', 'email', 'whatsapp', 'source', 'consent',
@@ -112,6 +114,30 @@ function leadsSheet_() {
    their row updated rather than a duplicate. The WhatsApp number is
    written with a leading apostrophe so Sheets keeps the "+" and does not
    turn it into a number. */
+/* Called when a gift buyer reaches the voucher page. Turns the payment's
+   row into a gift voucher (no paid_through, so it is never counted as the
+   buyer's own membership), or creates the row if the Razorpay webhook has
+   not arrived yet; upsertPayment_ then keeps it a gift. */
+function markGift_(body) {
+  if (!body.payment_id) return { error: 'missing payment_id' };
+  var sheet = sheet_();
+  var map = headerMap_(sheet);
+  var rowNum = findRowByPaymentId_(sheet, map, body.payment_id);
+  var fields = {
+    payment_id: body.payment_id,
+    reference_id: GIFT_KEY,
+    product_name: body.product_name || 'Meditation Club gift voucher (1 month)',
+    paid_through: '',
+    status: 'gift'
+  };
+  if (rowNum === -1) {
+    rowNum = appendRow_(sheet, map, fields);
+  } else {
+    writeFields_(sheet, map, rowNum, fields);
+  }
+  return rowToObject_(sheet, map, rowNum);
+}
+
 function recordLead_(body) {
   var s = leadsSheet_();
   var map = headerMap_(s);
@@ -211,6 +237,7 @@ function upsertPayment_(body) {
   var sheet = sheet_();
   var map = headerMap_(sheet);
   var rowNum = findRowByPaymentId_(sheet, map, body.payment_id);
+  var existing = rowNum === -1 ? null : rowToObject_(sheet, map, rowNum);
   var fields = {
     payment_id: body.payment_id,
     reference_id: body.reference_id,
@@ -226,6 +253,15 @@ function upsertPayment_(body) {
     status: 'paid',
     followup_sent: false
   };
+  /* A gift voucher costs the same as a Monthly membership, so the webhook
+     files it under meditation-monthly. If the voucher page already marked
+     this payment as a gift, keep it a gift. */
+  if (existing && existing.reference_id === GIFT_KEY) {
+    fields.reference_id = existing.reference_id;
+    fields.product_name = existing.product_name;
+    fields.paid_through = '';
+    fields.status = 'gift';
+  }
   if (rowNum === -1) {
     rowNum = appendRow_(sheet, map, fields);
   } else {
@@ -366,6 +402,7 @@ function checkMemberships() {
   for (var r = 2; r <= lastRow; r++) {
     var obj = rowToObject_(sheet, map, r);
     if (String(obj.reference_id).indexOf('meditation-') !== 0) continue;
+    if (obj.reference_id === GIFT_KEY) continue; // a voucher bought for someone else
     var key = String(obj.customer_email).toLowerCase() || ('row-' + r);
     latest[key] = { row: r, obj: obj };
   }
@@ -486,6 +523,7 @@ function doPost(e) {
     case 'record_cancellation': return jsonOut_(recordCancellation_(body));
     case 'mark_followup_sent': return jsonOut_(markFollowupSent_(body));
     case 'record_lead': return jsonOut_(recordLead_(body));
+    case 'mark_gift': return jsonOut_(markGift_(body));
     default: return jsonOut_({ error: 'unknown action' });
   }
 }

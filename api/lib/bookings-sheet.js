@@ -61,7 +61,15 @@ function recordLead(fields) {
   return callSheet('record_lead', fields);
 }
 
+/* Called from api/book.js when a gift buyer lands there after paying.
+   Marks that payment as a gift voucher, whichever of this and the
+   Razorpay webhook reaches the sheet first. */
+function markGift(fields) {
+  return callSheet('mark_gift', fields);
+}
+
 module.exports = {
+  markGift,
   upsertPayment,
   recordBooking,
   recordCancellation,
