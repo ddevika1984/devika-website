@@ -278,6 +278,11 @@ list uses, so the page, the list and the Razorpay page can only disagree if the 
 does. Until that row carries `navratri-guide` in its Page column, the page's buttons ask
 by email and it shows no price.
 
+`teba-reset.html` (`/teba-reset`) is the free "TEBA Reset" guide (a worksheet plus a guided
+meditation Devika recorded), the page she links from Instagram. Its download button reads
+the Guides sheet row whose Page is `teba-reset`, through `guideButton()`, taking the File
+(or Link) column; until that row has a usable link, the buttons ask by email.
+
 ## Booking automation
 
 After a Razorpay payment, Razorpay redirects the customer straight to `api/book.js`,

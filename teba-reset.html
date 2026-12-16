@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The TEBA Reset: a Free Guide | Dr. Devika Kamat</title>
+<meta name="description" content="A free worksheet and guided meditation from Dr. Devika Kamat. Find the thought, emotion, belief and action you are stuck in, and rewire the pattern.">
+<link rel="canonical" href="https://www.drdevikawellness.space/teba-reset">
+<link rel="icon" href="images/mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dr. Devika Kamat">
+<meta property="og:title" content="The TEBA Reset: a free guide">
+<meta property="og:description" content="A free worksheet and guided meditation to find the pattern you are stuck in, and rewire it.">
+<meta property="og:image" content="https://www.drdevikawellness.space/images/selfhelp.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body style="--accent:#CC8A77">
+
+<div class="docbar">
+  <div class="wrap">
+    <a class="mk" href="/"><img src="images/mark.png" alt=""><b>Dr. Devika Kamat</b></a>
+    <a class="pill back" href="/" style="color:var(--cream)"><span>Visit the site</span></a>
+  </div>
+</div>
+
+<div class="devi">
+
+  <div class="hero">
+    <div class="eyeb"><span class="dot"></span><span class="mono">Free guide</span></div>
+    <h1>The TEBA Reset</h1>
+    <p class="sub">Find the pattern you are stuck in, and rewire it.</p>
+
+    <div class="shot portrait">
+      <img src="images/selfhelp.webp" alt="Dr. Devika Kamat writing in a journal" decoding="async">
+      <span class="warm"></span>
+    </div>
+
+    <div class="infobar">
+      Free download &middot; PDF<br>
+      Worksheet &middot; Guided meditation
+    </div>
+
+    <div class="go">
+      <a class="pill solid" data-get href="mailto:info@drddevikakamat.com?subject=The%20TEBA%20Reset%20guide"><span>Ask for the free guide</span></a>
+    </div>
+  </div>
+
+  <section>
+    <h2>Stuck in the same loop?</h2>
+    <p class="lead">Most of us are not stuck because we lack willpower. We are stuck in a
+    pattern.</p>
+    <p>A thought sparks an emotion. The emotion hardens into a belief. The belief decides what we
+    do. And round it goes, so often that it starts to feel like who we are.</p>
+    <p>I call the way out <b>TEBA</b>: thought, emotion, belief, action. Once you can see each
+    step of your pattern, you can change it, one step at a time.</p>
+  </section>
+
+  <section>
+    <h2>What the guide helps you do</h2>
+    <div class="triad">
+      <div><b>Discover</b><p>Find the pattern you keep repeating, in your own words.</p></div>
+      <div><b>Unlock</b><p>See the thought, emotion, belief and action holding it in place.</p></div>
+      <div><b>Rewire</b><p>Write a new pattern, and let the guided meditation help it settle in.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What's inside</h2>
+    <ul class="checklist">
+      <li>A worksheet that walks you, step by step, through your own thought, emotion, belief and action</li>
+      <li>Prompts to rewrite each step into the pattern you want instead</li>
+      <li>A guided meditation, recorded by me, to quiet the mind and help the new pattern take root</li>
+    </ul>
+  </section>
+
+  <section class="close">
+    <p class="lead">It's free. Download it, find a quiet corner, and begin.</p>
+    <div class="go">
+      <a class="pill solid" data-get href="mailto:info@drddevikakamat.com?subject=The%20TEBA%20Reset%20guide"><span>Ask for the free guide</span></a>
+    </div>
+    <p style="margin-top:34px">Want to go deeper with me?</p>
+    <div class="go" style="margin-top:12px">
+      <a class="pill" href="/offering?o=discovery-call" style="color:var(--cream)"><span>Book a discovery call</span></a>
+    </div>
+  </section>
+
+</div>
+
+<footer class="docfoot">
+  <div class="wrap">
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/refunds">Refunds</a>
+    <a href="/delivery">Delivery</a>
+    <span class="sep">Dr. Devika Kamat</span>
+  </div>
+</footer>
+
+<script src="assets/detail.js"></script>
+<script>
+/* The PDF lives in the Guides sheet, on the row whose Page column says
+   teba-reset (its File column, or Link), so it can be replaced without
+   touching this page. Until that row has a usable link, the buttons ask
+   by email. */
+(function(){
+  load('/api/guides','content/guides.json').then(function(rows){
+    var row=(rows||[]).filter(function(r){
+      return /(^|\/)teba-reset\/?$/i.test(ownPage(r));
+    })[0];
+    if(!row) return;
+    var btn=guideButton(row);
+    if(/^mailto:/i.test(btn.href)) return;
+    document.querySelectorAll('[data-get]').forEach(function(a){
+      a.href=btn.href;
+      if(/^https?:/i.test(btn.href)){ a.target='_blank'; a.rel='noopener'; }
+      else a.setAttribute('download','');
+      a.querySelector('span').textContent=btn.free?'Download the free guide':btn.label;
+    });
+  });
+})();
+</script>
+</body>
+</html>
