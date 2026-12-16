@@ -419,8 +419,8 @@ above). Each Payment Page's Redirect URL needs setting in Razorpay accordingly
 - **"Gift a month" is a one-month gift voucher**, also ₹1,198 (Devika's choice, though it
   collides with Monthly), valid 3 months from purchase, the recipient's month starting when
   they join. It is a third option on the homepage picker (`gift`, with `label:"Gift a month"`)
-  and a third plan card (`#gift`) on `meditation-club.html`. **Until Devika creates its
-  Payment Page, both buttons are a WhatsApp enquiry**; then point both at it. That Payment
+  and a third plan card (`#gift`) on `meditation-club.html`. Both buttons go to its
+  Payment Page, `https://rzp.io/rzp/Giftmeditation` (a payment link, golden rule 1). That Payment
   Page's Redirect URL must be `https://<site>/api/book?p=meditation-gift`: `api/book.js` sees
   `product.gift`, calls `mark_gift` on the Bookings sheet with the Razorpay payment id, and
   302s to `/gift-voucher?code=<payment id>`. `gift-voucher.html` (noindex) lets the buyer type
