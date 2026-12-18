@@ -6,5 +6,7 @@ Allow: /
 # events, guides and reviews from there, and Google needs those too.
 Disallow: /api/book
 Disallow: /api/webhooks/
+# Gift vouchers carry a WhatsApp group invite.
+Disallow: /gift-voucher
 
 Sitemap: https://www.drdevikawellness.space/sitemap.xml

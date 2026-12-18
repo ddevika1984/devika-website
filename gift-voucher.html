@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Meditation Club Gift Voucher | Dr. Devika Kamat</title>
-<meta name="description" content="Your one-month Meditation Club gift voucher from Dr. Devika Kamat.">
+<title>A Gift for You: The Meditation Club | Dr. Devika Kamat</title>
+<meta name="description" content="You have been gifted an experience: one month of The Meditation Club with Dr. Devika Kamat.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dr. Devika Kamat">
+<meta property="og:title" content="You've been gifted an experience">
+<meta property="og:description" content="One month of The Meditation Club with Dr. Devika Kamat. Open your gift to join.">
+<meta property="og:image" content="https://www.drdevikawellness.space/images/meditationclub.webp">
 <link rel="icon" href="images/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +23,7 @@
     border:1px solid rgba(240,236,220,.22);border-radius:3px;padding:12px 14px;width:100%;min-height:80px;resize:vertical}
   .devi .leadform textarea:focus{outline:none;border-color:var(--accent)}
   .devi .leadform .count{font-size:11px;color:rgba(240,236,220,.5);text-align:right;margin-top:-6px}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body style="--accent:#C9A86A">
@@ -31,48 +37,64 @@
 
 <div class="devi">
 
-  <div class="hero">
+  <!-- The buyer lands here straight after paying (via /api/book?p=meditation-gift). -->
+  <div class="hero" data-mode="buyer" hidden>
     <div class="eyeb"><span class="dot"></span><span class="mono">Gift voucher</span></div>
     <h1>Thank you for your gift</h1>
     <p class="sub">One month of The Meditation Club. Make the voucher yours, then send it.</p>
 
-    <div data-has-code>
-      <form class="leadform" data-voucher-form onsubmit="return false">
-        <label><span class="k">Who is it for?</span><input name="to" maxlength="40" autocomplete="off" placeholder="Their name"></label>
-        <label><span class="k">From</span><input name="from" maxlength="40" autocomplete="name" placeholder="Your name"></label>
-        <label><span class="k">A message (optional)</span><textarea name="msg" maxlength="140" placeholder="A few words from you"></textarea></label>
-        <p class="count" data-count>0 / 140</p>
-        <p class="formhead" style="font-size:13px;color:rgba(240,236,220,.65)">Buying it for yourself? Just put your own name in.</p>
-      </form>
+    <form class="leadform" data-voucher-form onsubmit="return false">
+      <label><span class="k">Who is it for?</span><input name="to" maxlength="40" autocomplete="off" placeholder="Their name"></label>
+      <label><span class="k">From</span><input name="from" maxlength="40" autocomplete="name" placeholder="Your name"></label>
+      <label><span class="k">A message (optional)</span><textarea name="msg" maxlength="140" placeholder="A few words from you"></textarea></label>
+      <p class="count" data-count>0 / 140</p>
+    </form>
 
-      <div class="voucher"><img data-preview alt="Your gift voucher"></div>
+    <div class="voucher"><img data-preview alt="Your gift voucher"></div>
 
-      <div class="go">
-        <a class="pill solid" href="#" data-share><span>Share the voucher</span></a>
-        <a class="pill solid" href="#" data-download download="meditation-club-gift-voucher.png"><span>Download the voucher</span></a>
-      </div>
-      <p class="note">Your voucher code is <b data-code-text></b>. Keep it safe: it is how the gift is redeemed.</p>
+    <div class="go">
+      <a class="pill solid" href="#" data-share><span>Send the gift</span></a>
+      <a class="pill" href="#" data-download download="meditation-club-gift-voucher.png" style="color:var(--cream)"><span>Download the voucher</span></a>
     </div>
+    <p class="note">"Send the gift" shares the voucher with a link that opens their gift and lets
+    them join the Meditation Club WhatsApp group straight away.</p>
+    <p class="note">Bought it for yourself? <a href="#" data-self style="color:inherit">Open your gift and join now</a>.</p>
+  </div>
 
-    <div data-no-code hidden>
-      <p class="lead" style="margin-top:30px">Your voucher appears here straight after you pay.</p>
-      <p>If you have paid and are seeing this, please WhatsApp
-      <a href="https://wa.me/919324452512">+91 93244 52512</a> with your payment receipt and your
-      voucher will be sent to you.</p>
-      <div class="go"><a class="pill solid" href="/meditation-club"><span>The Meditation Club</span></a></div>
+  <!-- The person receiving the gift lands here from the link the buyer sent. -->
+  <div class="hero" data-mode="recipient" hidden>
+    <div class="eyeb"><span class="dot"></span><span class="mono">A gift for you</span></div>
+    <h1 data-r-title>You've been gifted an experience</h1>
+    <p class="sub">One month of The Meditation Club with Dr. Devika Kamat.</p>
+
+    <div class="voucher"><img data-r-preview alt="Your gift voucher"></div>
+
+    <div class="go">
+      <a class="pill solid" data-join href="https://chat.whatsapp.com/D4QZ0xrQFtpKXCrj5Lsu8C?mode=gi_t" target="_blank" rel="noopener"><span>Join the WhatsApp group</span></a>
     </div>
+    <p class="note">Tap to join. Your month begins the day you join, and every session link is
+    shared in the group.</p>
+  </div>
+
+  <div class="hero" data-mode="none" hidden>
+    <div class="eyeb"><span class="dot"></span><span class="mono">Gift voucher</span></div>
+    <h1>Your gift appears here</h1>
+    <p class="lead" style="margin-top:22px">Your voucher appears straight after you pay.</p>
+    <p>If you have paid and are seeing this, please WhatsApp
+    <a href="https://wa.me/919324452512">+91 93244 52512</a> with your payment receipt and your
+    voucher will be sent to you.</p>
+    <div class="go"><a class="pill solid" href="/meditation-club"><span>The Meditation Club</span></a></div>
   </div>
 
   <section>
-    <h2>How the gift works</h2>
-    <ol class="steps">
-      <li>Send the voucher to the person it is for, on WhatsApp or by email.</li>
-      <li>To begin, they WhatsApp +91 93244 52512 with the voucher code.</li>
-      <li>They are added to the Meditation Club WhatsApp group, and their month starts from the day
-      they join.</li>
-    </ol>
-    <p>The voucher can be redeemed within 3 months of purchase, for one month of membership: up to 12
-    live sessions on Monday, Tuesday and Thursday at 9.15 PM IST, plus the daily recorded practice.</p>
+    <h2>What the gift includes</h2>
+    <ul class="checklist">
+      <li>One month of The Meditation Club, starting the day you join</li>
+      <li>Up to 12 live, 20 minute sessions: Monday, Tuesday and Thursday at 9.15 PM IST</li>
+      <li>A recorded meditation and visualisation to practise on your own every day</li>
+      <li>The first chance to attend that month's special event, when there is one</li>
+    </ul>
+    <p>The gift is valid for 3 months from the day it was bought.</p>
   </section>
 
 </div>
@@ -88,40 +110,41 @@
 </footer>
 
 <script>
-/* The voucher code is the Razorpay payment id, passed here by
-   /api/book?p=meditation-gift after payment (see api/book.js), so every
-   code can be checked against Razorpay and none can be made up without a
-   payment behind it. The voucher is drawn on a canvas in the browser and
-   saved or shared as a PNG; nothing typed here is sent anywhere.
+/* One page, two audiences.
 
-   Validity is 3 months from purchase. The purchase date is taken as the
-   first time this code is opened on this device, which is the moment of
-   payment for the buyer; it is remembered so a later visit shows the
-   same date. */
+   Buyer (?code=pay_...): lands here from /api/book?p=meditation-gift
+   straight after paying. They personalise the voucher and tap "Send the
+   gift", which shares the voucher image with a link back to this page in
+   recipient mode, carrying the names and message in the URL.
+
+   Recipient (?r=1&code=...&to=...&from=...&msg=...&d=...): sees "You've
+   been gifted an experience", the same voucher, and a button straight into
+   the Meditation Club WhatsApp group (the same invite as the paid plans in
+   api/lib/products.js), so nobody has to message Devika with a code.
+
+   The code is the Razorpay payment id and only goes on the voucher as a
+   reference. Validity is 3 months from purchase; d carries the purchase
+   date so the recipient sees the same "valid until" the buyer did. Nothing
+   typed here is sent anywhere except in the link the buyer shares. */
 (function(){
-  var code=(new URLSearchParams(location.search).get('code')||'').trim();
-  if(!/^pay_[A-Za-z0-9]+$/.test(code)){
-    document.querySelector('[data-has-code]').hidden=true;
-    document.querySelector('[data-no-code]').hidden=false;
-    return;
-  }
-  document.querySelector('[data-code-text]').textContent=code;
+  var q=new URLSearchParams(location.search);
+  var code=(q.get('code')||'').trim();
+  var recipient=q.get('r')==='1';
+  if(!/^pay_[A-Za-z0-9]+$/.test(code)){ show('none'); return; }
+
+  function show(m){ document.querySelectorAll('[data-mode]').forEach(function(el){ el.hidden=el.getAttribute('data-mode')!==m; }); }
 
   var KEY='gift:'+code, saved={};
   try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
-  if(!saved.bought) saved.bought=new Date().toISOString();
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){} }
-  save();
 
-  var until=new Date(saved.bought); until.setMonth(until.getMonth()+3);
+  var bought=recipient && /^\d{4}-\d{2}-\d{2}$/.test(q.get('d')||'') ? q.get('d') : (saved.bought||new Date().toISOString().slice(0,10));
+  if(!recipient && !saved.bought){ saved.bought=bought; save(); }
+  var until=new Date(bought+'T12:00:00'); until.setMonth(until.getMonth()+3);
   var untilText=until.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-
-  var form=document.querySelector('[data-voucher-form]');
-  ['to','from','msg'].forEach(function(k){ if(saved[k]) form.elements[k].value=saved[k]; });
 
   var W=1080,H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H;
   var cx=cv.getContext('2d'), logo=new Image(); logo.src='images/mark.png';
-  var preview=document.querySelector('[data-preview]'), dl=document.querySelector('[data-download]');
 
   function wrap(text,maxW,font){
     cx.font=font; var words=String(text).split(/\s+/), lines=[], line='';
@@ -133,14 +156,13 @@
     return lines;
   }
   function spaced(text,x,y,font,color,spacing){
-    cx.font=font; cx.fillStyle=color;
+    cx.font=font; cx.fillStyle=color; cx.textAlign='left';
     var chars=String(text).split(''), w=chars.reduce(function(a,c){ return a+cx.measureText(c).width+spacing; },-spacing);
     var cur=x-w/2;
     chars.forEach(function(c){ cx.fillText(c,cur,y); cur+=cx.measureText(c).width+spacing; });
   }
 
-  function draw(){
-    var to=form.elements.to.value.trim(), from=form.elements.from.value.trim(), msg=form.elements.msg.value.trim();
+  function draw(to,from,msg){
     var g=cx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1F1813'); g.addColorStop(1,'#0E0B09');
     cx.fillStyle=g; cx.fillRect(0,0,W,H);
     var glow=cx.createRadialGradient(W/2,300,20,W/2,300,620); glow.addColorStop(0,'rgba(201,168,106,.28)'); glow.addColorStop(1,'rgba(201,168,106,0)');
@@ -150,78 +172,101 @@
     });
     cx.strokeStyle='rgba(201,168,106,.55)'; cx.lineWidth=2; cx.strokeRect(44,44,W-88,H-88);
     cx.strokeStyle='rgba(201,168,106,.2)'; cx.lineWidth=1; cx.strokeRect(58,58,W-116,H-116);
+    cx.textBaseline='alphabetic';
+    if(logo.complete && logo.naturalWidth){ var lw=140, lh=lw*logo.naturalHeight/logo.naturalWidth; cx.drawImage(logo,(W-lw)/2,105,lw,lh); }
 
-    cx.textAlign='left'; cx.textBaseline='alphabetic';
-    if(logo.complete && logo.naturalWidth){ var lw=150, lh=lw*logo.naturalHeight/logo.naturalWidth; cx.drawImage(logo,(W-lw)/2,110,lw,lh); }
-
-    spaced('A GIFT FOR',W/2,330,'500 22px "IBM Plex Mono"','#C9A86A',7);
     cx.textAlign='center'; cx.fillStyle='#F3EEE2';
-    var nameSize=to.length>18?64:84;
-    cx.font='300 '+nameSize+'px Poppins'; cx.fillText(to||'Someone special',W/2,430);
+    cx.font='300 '+((to||'').length>16?60:78)+'px Poppins'; cx.fillText(to?to+',':'For you,',W/2,330);
+    spaced("YOU'VE BEEN GIFTED AN EXPERIENCE",W/2,395,'500 22px "IBM Plex Mono"','#C9A86A',6);
 
-    cx.font='300 34px Poppins'; cx.fillStyle='rgba(243,238,226,.8)'; cx.fillText('One month of',W/2,530);
-    var tg=cx.createLinearGradient(0,550,0,640); tg.addColorStop(0,'#FFF6E6'); tg.addColorStop(1,'#C9A86A');
-    cx.fillStyle=tg; cx.font='200 82px Poppins'; cx.fillText('The Meditation Club',W/2,625);
-    cx.textAlign='left';
-    spaced('LIVE  ·  MON, TUE & THU  ·  9.15 PM IST',W/2,690,'400 20px "IBM Plex Mono"','rgba(243,238,226,.7)',4);
+    cx.textAlign='center'; cx.font='300 34px Poppins'; cx.fillStyle='rgba(243,238,226,.8)'; cx.fillText('One month of',W/2,500);
+    var tg=cx.createLinearGradient(0,520,0,610); tg.addColorStop(0,'#FFF6E6'); tg.addColorStop(1,'#C9A86A');
+    cx.fillStyle=tg; cx.font='200 82px Poppins'; cx.fillText('The Meditation Club',W/2,595);
+    spaced('LIVE  ·  MON, TUE & THU  ·  9.15 PM IST',W/2,660,'400 20px "IBM Plex Mono"','rgba(243,238,226,.7)',4);
 
-    var y=790;
-    cx.textAlign='center';
+    var y=770; cx.textAlign='center';
     if(msg){
-      var lines=wrap('“'+msg+'”',760,'italic 300 34px Poppins').slice(0,4);
-      cx.fillStyle='#F3EEE2';
-      lines.forEach(function(l){ cx.fillText(l,W/2,y); y+=50; });
-      y+=10;
+      var lines=wrap('\u201C'+msg+'\u201D',760,'italic 300 34px Poppins').slice(0,4);
+      cx.fillStyle='#F3EEE2'; lines.forEach(function(l){ cx.fillText(l,W/2,y); y+=50; }); y+=10;
     }
     if(from){ cx.font='300 30px Poppins'; cx.fillStyle='#C9A86A'; cx.fillText('With love, '+from,W/2,y); }
 
     cx.fillStyle='rgba(201,168,106,.12)'; cx.strokeStyle='rgba(201,168,106,.6)'; cx.lineWidth=1.5;
-    var bx=180,by=1000,bw=W-360,bh=150; cx.fillRect(bx,by,bw,bh); cx.strokeRect(bx,by,bw,bh);
-    cx.textAlign='left';
-    spaced('VOUCHER CODE',W/2,by+45,'500 18px "IBM Plex Mono"','#C9A86A',6);
-    cx.textAlign='center'; cx.fillStyle='#F3EEE2'; cx.font='500 38px "IBM Plex Mono"'; cx.fillText(code,W/2,by+95);
-    cx.font='300 24px Poppins'; cx.fillStyle='rgba(243,238,226,.75)'; cx.fillText('Valid until '+untilText,W/2,by+132);
+    var bx=150,by=1010,bw=W-300,bh=140; cx.fillRect(bx,by,bw,bh); cx.strokeRect(bx,by,bw,bh);
+    cx.textAlign='center'; cx.fillStyle='#F3EEE2'; cx.font='400 30px Poppins';
+    cx.fillText('Open the link sent with this voucher',W/2,by+58);
+    cx.fillText('to join the WhatsApp group',W/2,by+100);
 
-    cx.font='300 26px Poppins'; cx.fillStyle='#F3EEE2';
-    cx.fillText('To begin, WhatsApp +91 93244 52512 with your code',W/2,1225);
-    cx.textAlign='left';
-    spaced('DR. DEVIKA KAMAT  ·  DRDEVIKAWELLNESS.SPACE',W/2,1268,'400 17px "IBM Plex Mono"','rgba(201,168,106,.8)',4);
+    cx.font='300 24px Poppins'; cx.fillStyle='rgba(243,238,226,.75)';
+    cx.fillText('Valid until '+untilText+'   ·   Ref '+code,W/2,1215);
+    spaced('DR. DEVIKA KAMAT  ·  DRDEVIKAWELLNESS.SPACE',W/2,1262,'400 17px "IBM Plex Mono"','rgba(201,168,106,.8)',4);
+    return cv.toDataURL('image/png');
+  }
 
-    var url=cv.toDataURL('image/png');
+  function giftLink(to,from,msg){
+    var p=new URLSearchParams({r:'1',code:code,d:bought});
+    if(to) p.set('to',to); if(from) p.set('from',from); if(msg) p.set('msg',msg);
+    return location.origin+'/gift-voucher?'+p.toString();
+  }
+
+  var ready=Promise.all([
+    (document.fonts&&document.fonts.load)?Promise.all([
+      document.fonts.load('300 40px Poppins'),document.fonts.load('200 40px Poppins'),document.fonts.load('400 40px Poppins'),
+      document.fonts.load('italic 300 40px Poppins'),document.fonts.load('500 20px "IBM Plex Mono"'),
+      document.fonts.load('400 20px "IBM Plex Mono"')]).catch(function(){}):null,
+    new Promise(function(r){ if(logo.complete) r(); else { logo.onload=r; logo.onerror=r; } })
+  ]);
+
+  if(recipient){
+    show('recipient');
+    var to=(q.get('to')||'').slice(0,40), from=(q.get('from')||'').slice(0,40), msg=(q.get('msg')||'').slice(0,140);
+    if(to) document.querySelector('[data-r-title]').textContent=to+", you've been gifted an experience";
+    var img=document.querySelector('[data-r-preview]');
+    img.src=draw(to,from,msg);
+    ready.then(function(){ img.src=draw(to,from,msg); });
+    return;
+  }
+
+  show('buyer');
+  var form=document.querySelector('[data-voucher-form]');
+  var preview=document.querySelector('[data-preview]'), dl=document.querySelector('[data-download]');
+  ['to','from','msg'].forEach(function(k){ if(saved[k]) form.elements[k].value=saved[k]; });
+  function vals(){ return {to:form.elements.to.value.trim(),from:form.elements.from.value.trim(),msg:form.elements.msg.value.trim()}; }
+  function render(){
+    var v=vals(), url=draw(v.to,v.from,v.msg);
     preview.src=url; dl.href=url;
-    var first=(to||'gift').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    var first=(v.to||'gift').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     dl.setAttribute('download','meditation-club-gift-'+(first||'voucher')+'.png');
   }
+  function count(){ document.querySelector('[data-count]').textContent=form.elements.msg.value.length+' / 140'; }
 
   var t;
   form.addEventListener('input',function(){
-    var c=document.querySelector('[data-count]'); c.textContent=form.elements.msg.value.length+' / 140';
-    ['to','from','msg'].forEach(function(k){ saved[k]=form.elements[k].value; }); save();
-    clearTimeout(t); t=setTimeout(draw,150);
+    count(); ['to','from','msg'].forEach(function(k){ saved[k]=form.elements[k].value; }); save();
+    clearTimeout(t); t=setTimeout(render,150);
   });
-  document.querySelector('[data-count]').textContent=form.elements.msg.value.length+' / 140';
+  count(); render(); ready.then(render);
 
   document.querySelector('[data-share]').addEventListener('click',function(e){
     e.preventDefault();
-    var text='A gift for you: one month of The Meditation Club with Dr. Devika Kamat. '+
-      'To begin, WhatsApp +91 93244 52512 with your voucher code '+code+' (valid until '+untilText+').';
+    var v=vals(), link=giftLink(v.to,v.from,v.msg);
+    var text=(v.to?v.to+', y':'Y')+"ou've been gifted an experience: one month of The Meditation Club with Dr. Devika Kamat"+
+      (v.from?', from '+v.from:'')+'. Open your gift and join here: '+link;
     cv.toBlob(function(blob){
       var file=blob && new File([blob],'meditation-club-gift-voucher.png',{type:'image/png'});
-      if(file && navigator.canShare && navigator.canShare({files:[file]})){
+      if(file && navigator.canShare && navigator.canShare({files:[file],text:text})){
         navigator.share({files:[file],text:text}).catch(function(){});
+      } else if(navigator.share){
+        navigator.share({text:text,url:link}).catch(function(){});
       } else {
         window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
       }
     },'image/png');
   });
 
-  var fontsReady=(document.fonts&&document.fonts.load)?Promise.all([
-    document.fonts.load('300 40px Poppins'),document.fonts.load('200 40px Poppins'),
-    document.fonts.load('italic 300 40px Poppins'),document.fonts.load('500 20px "IBM Plex Mono"'),
-    document.fonts.load('400 20px "IBM Plex Mono"')]):Promise.resolve();
-  var logoReady=new Promise(function(r){ if(logo.complete) r(); else { logo.onload=r; logo.onerror=r; } });
-  draw();
-  Promise.all([fontsReady,logoReady]).then(draw,draw);
+  document.querySelector('[data-self]').addEventListener('click',function(e){
+    e.preventDefault(); var v=vals(); location.href=giftLink(v.to,v.from,v.msg);
+  });
 })();
 </script>
 </body>

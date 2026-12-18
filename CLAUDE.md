@@ -423,12 +423,17 @@ above). Each Payment Page's Redirect URL needs setting in Razorpay accordingly
   Payment Page, `https://rzp.io/rzp/Giftmeditation` (a payment link, golden rule 1). That Payment
   Page's Redirect URL must be `https://<site>/api/book?p=meditation-gift`: `api/book.js` sees
   `product.gift`, calls `mark_gift` on the Bookings sheet with the Razorpay payment id, and
-  302s to `/gift-voucher?code=<payment id>`. `gift-voucher.html` (noindex) lets the buyer type
-  who it is for, who it is from and a message, draws the voucher on a canvas (logo, name,
-  "One month of The Meditation Club", the code, "valid until" = first visit + 3 months, kept in
-  `localStorage`), and downloads or shares it as a PNG. **The voucher code is the Razorpay
-  payment id**, so Devika checks any code in Razorpay or the Bookings sheet before adding
-  someone; the page itself proves nothing. Because the amount says Monthly, the webhook
+  302s to `/gift-voucher?code=<payment id>`. `gift-voucher.html` (noindex, and disallowed
+  in `robots.txt`) has two modes. **Buyer** (`?code=`): type who it is for, who it is from and
+  a message; the voucher is drawn on a canvas; "Send the gift" shares the PNG with a link to
+  the same page in **recipient** mode (`?r=1&code=&d=<purchase date>&to=&from=&msg=`), which
+  says "you've been gifted an experience", shows the voucher and has a **Join the WhatsApp
+  group** button (the same invite as the paid plans in `products.js`). So recipients join
+  directly, without messaging Devika (her choice, 18 Dec 2026). The trade-off: anyone with a
+  gift link can join, and the 3-month validity is printed, not enforced; resetting the
+  group's invite link in WhatsApp cuts off every outstanding gift link, so if that link
+  changes, update it here, in `products.js` and in the page. The payment id is on the
+  voucher only as a reference. Because the amount says Monthly, the webhook
   first files a gift as `meditation-monthly`; `mark_gift` rewrites that row to
   `reference_id` `meditation-gift`, status `gift`, no `paid_through`, and `upsertPayment_`
   keeps it a gift whichever arrives first. `checkMemberships()` skips gift rows, so a buyer
