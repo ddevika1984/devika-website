@@ -437,7 +437,9 @@ above). Each Payment Page's Redirect URL needs setting in Razorpay accordingly
   first files a gift as `meditation-monthly`; `mark_gift` rewrites that row to
   `reference_id` `meditation-gift`, status `gift`, no `paid_through`, and `upsertPayment_`
   keeps it a gift whichever arrives first. `checkMemberships()` skips gift rows, so a buyer
-  is never reported lapsed for a voucher. Recipients' own months are not tracked
+  is never reported lapsed for a voucher. **`gift-meditation.html` (`/gift-meditation`)** is
+  the shareable page that sells the gift (its own Giftmeditation buttons, linked from the
+  Meditation Club page's "Or gift a month" line). Recipients' own months are not tracked
   automatically.
 
 **Why amount-matching can't tell them apart, and what does instead**: a subscription
