@@ -37,7 +37,15 @@ const { productFor, bookingUrl } = require('./lib/products.js');
 const { markGift } = require('./lib/bookings-sheet.js');
 
 module.exports = async (req, res) => {
-  const { p, razorpay_payment_id: paymentId } = req.query || {};
+  /* Razorpay normally appends razorpay_payment_id to the redirect URL,
+     but some checkouts post it in the body instead, so read both. */
+  let body = req.body || {};
+  if (typeof body === 'string') {
+    try { body = Object.fromEntries(new URLSearchParams(body)); } catch (e) { body = {}; }
+  }
+  const q = req.query || {};
+  const p = q.p || body.p;
+  const paymentId = q.razorpay_payment_id || body.razorpay_payment_id;
   const product = p ? productFor(String(p)) : null;
 
   /* Gift vouchers: record the payment as a gift (the amount alone would

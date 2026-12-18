@@ -76,16 +76,6 @@
     shared in the group.</p>
   </div>
 
-  <div class="hero" data-mode="none" hidden>
-    <div class="eyeb"><span class="dot"></span><span class="mono">Gift voucher</span></div>
-    <h1>Your gift appears here</h1>
-    <p class="lead" style="margin-top:22px">Your voucher appears straight after you pay.</p>
-    <p>If you have paid and are seeing this, please WhatsApp
-    <a href="https://wa.me/919324452512">+91 93244 52512</a> with your payment receipt and your
-    voucher will be sent to you.</p>
-    <div class="go"><a class="pill solid" href="/meditation-club"><span>The Meditation Club</span></a></div>
-  </div>
-
   <section>
     <h2>What the gift includes</h2>
     <ul class="checklist">
@@ -130,11 +120,13 @@
   var q=new URLSearchParams(location.search);
   var code=(q.get('code')||'').trim();
   var recipient=q.get('r')==='1';
-  if(!/^pay_[A-Za-z0-9]+$/.test(code)){ show('none'); return; }
+  /* The code is only a reference now, so a missing one (Razorpay did not
+     pass the payment id through) must not stop the buyer sending the gift. */
+  if(!/^pay_[A-Za-z0-9]+$/.test(code)) code='';
 
   function show(m){ document.querySelectorAll('[data-mode]').forEach(function(el){ el.hidden=el.getAttribute('data-mode')!==m; }); }
 
-  var KEY='gift:'+code, saved={};
+  var KEY='gift:'+(code||'nocode'), saved={};
   try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){} }
 
@@ -198,13 +190,13 @@
     cx.fillText('to join the WhatsApp group',W/2,by+100);
 
     cx.font='300 24px Poppins'; cx.fillStyle='rgba(243,238,226,.75)';
-    cx.fillText('Valid until '+untilText+'   ·   Ref '+code,W/2,1215);
+    cx.fillText('Valid until '+untilText+(code?'   ·   Ref '+code:''),W/2,1215);
     spaced('DR. DEVIKA KAMAT  ·  DRDEVIKAWELLNESS.SPACE',W/2,1262,'400 17px "IBM Plex Mono"','rgba(201,168,106,.8)',4);
     return cv.toDataURL('image/png');
   }
 
   function giftLink(to,from,msg){
-    var p=new URLSearchParams({r:'1',code:code,d:bought});
+    var p=new URLSearchParams({r:'1',d:bought}); if(code) p.set('code',code);
     if(to) p.set('to',to); if(from) p.set('from',from); if(msg) p.set('msg',msg);
     return location.origin+'/gift-voucher?'+p.toString();
   }
