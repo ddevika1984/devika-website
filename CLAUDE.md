@@ -391,6 +391,18 @@ the real Calendly event types exist and their booking page URLs are dropped in.
 
 ## Meditation Club membership (who's paid, who hasn't)
 
+**Enrolment window (since 22 Dec 2026)**: Devika takes Meditation Club payments only on the
+1st and 2nd of each month, India time, and deactivates the Monthly and Gift Razorpay pages
+the rest of the month. `assets/club.js` handles this by date, every month, with nothing to
+change: on other days every Meditation Club payment button (homepage picker options marked
+`club:"join"`/`club:"gift"` in `assets/data.js`, and `a[data-club]` on `meditation-club.html`
+and `gift-meditation.html`) becomes a "Message me to join/gift" WhatsApp button with her email
+offered beside it, and on the 1st and 2nd it goes back to its Razorpay link. The site switching
+back does not reactivate the Razorpay pages; she does that herself. **Auto-renew was removed
+from the site the same day**: `meditation-annual` stays in `products.js` and the webhook so any
+subscription already running is still recorded, and the policy pages say it is no longer
+offered to new members.
+
 The Meditation Club (the `meditation-club`/"crown" chapter) is a membership, not a booked session -
 `meditation-monthly` and `meditation-annual` in `api/lib/products.js` have no Calendly
 event, same as the guides. **The two plans are priced identically on purpose** (both

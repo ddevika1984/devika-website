@@ -82,16 +82,23 @@ function wireChapter(sec,s){
     }
     function sync(){
       var hit=s.picker.prices[state()];
+      /* club: a Meditation Club option, payable only on the 1st and 2nd of
+         the month (assets/club.js). On other days it messages Devika. */
+      var closed=!!hit.club && typeof clubOpen==='function' && !clubOpen();
       out.textContent=hit.price;
-      buy.href=hit.href;
+      buy.href=closed?clubWhatsApp(hit.club):hit.href;
       /* label is optional: an option that is enquire-only for now says so
          on the button instead of "Book this". */
-      buy.querySelector('span').textContent=hit.label||'Book this';
+      buy.querySelector('span').textContent=closed?clubLabel(hit.club):(hit.label||'Book this');
       /* sub is optional: a line under the price saying what that option
-         includes (Integrative nutrition) or which option auto-renews when
-         two share a price (the Meditation Club). */
-      sub.textContent=hit.sub||'';
-      sub.style.display=hit.sub?'':'none';
+         includes (Integrative nutrition, the Meditation Club). */
+      if(hit.club && typeof clubNote==='function'){
+        sub.innerHTML=(hit.sub?esc(hit.sub)+' ':'')+clubNote();
+        sub.style.display='';
+      }else{
+        sub.textContent=hit.sub||'';
+        sub.style.display=hit.sub?'':'none';
+      }
     }
     p.addEventListener('click',function(e){
       var b=e.target.closest('.popt'); if(!b) return;

@@ -94,34 +94,31 @@ var CH = [
   for_:"For building a practice you will actually keep.",
   det:"Twenty minutes, live, with a group that sits together three evenings a week. No experience needed and no pressure to say anything. Come when you can, miss it when you cannot.",
   f:[["Meets","Mon, Tue, Thu at 9.15pm"],["Format","Group"]],
-  note:"Pick Monthly to try it and pay once, or Auto-renew to subscribe and keep your place each month.",
+  note:"Join for a month, or gift a month to someone you love.",
   /* Its own page, meditation-club.html, also at the short link
      /meditation-club. Its ₹1,198 and both links below are written into
      that page by hand too: change both files together. */
   page:"/meditation-club",
   /* Both hrefs are live Razorpay links - do not touch without being asked
-     (golden rule 1). Their Redirect URLs should be
-     https://<site>/api/book?p=meditation-monthly and ?p=meditation-annual,
-     which send the customer to join the WhatsApp group after paying.
+     (golden rule 1). The Monthly page's Redirect URL should be
+     https://<site>/api/book?p=meditation-monthly, which sends the customer
+     to join the WhatsApp group after paying.
 
-     Auto-renew (key `annual`) is RNKAxkAi since 30 Sep 2026, replacing
-     ZKpaUoT, which had started showing an error on Razorpay.
+     Auto-renew (RNKAxkAi) was taken off the site on 22 Dec 2026 at Devika's
+     request; meditation-annual stays in api/lib/products.js so charges on
+     any subscription already running are still recorded.
 
-     `sub` is the one-line explainer chapter.js renders under the price,
-     so it is unmissable which option auto-charges and which does not -
-     both cost the same ₹1,198, so the price alone does not say. */
+     `club` marks an option as open for payment only on the 1st and 2nd of
+     the month (assets/club.js): on other days chapter.js points its button
+     at WhatsApp instead. `sub` is the one-line explainer under the price. */
   picker:{
-    groups:[{key:"plan",opts:[["monthly","Monthly"],["annual","Auto-renew"],["gift","Gift"]]}],
+    groups:[{key:"plan",opts:[["monthly","Monthly"],["gift","Gift"]]}],
     prices:{
       monthly:{
         price:"₹1,198",
         sub:"One-time payment. Covers one month, then pay again whenever you want to continue.",
+        club:"join",
         href:"https://rzp.io/rzp/TxHHo7r"
-      },
-      annual:{
-        price:"₹1,198/month",
-        sub:"Subscription. ₹1,198 is charged on the day you join, then on the same date every month until you cancel.",
-        href:"https://rzp.io/rzp/RNKAxkAi"
       },
       /* Gift voucher: Razorpay page Giftmeditation (also in
          meditation-club.html). Its Redirect URL must be
@@ -130,6 +127,7 @@ var CH = [
         price:"₹1,198",
         sub:"A one-month voucher to give to someone, or yourself. Valid for 3 months; their month starts the day they join.",
         label:"Gift a month",
+        club:"gift",
         href:"https://rzp.io/rzp/Giftmeditation"
       }
     }

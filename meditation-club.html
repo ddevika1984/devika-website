@@ -44,14 +44,16 @@
       Club fee <b>&#8377;1,198</b> a month
     </div>
 
-    <!-- Payment links: the same two Razorpay pages as the homepage's
-         Meditation Club picker in assets/data.js (Monthly TxHHo7r,
-         Auto-renew RNKAxkAi). Both are ₹1,198, written here by hand,
-         so a price or link change touches both files. -->
+    <!-- Payment links: the same Razorpay pages as the homepage's Meditation
+         Club picker in assets/data.js (Monthly TxHHo7r, Gift Giftmeditation),
+         ₹1,198, written here by hand, so a price or link change touches both
+         files. data-club: payable only on the 1st and 2nd of the month; on
+         other days assets/club.js turns these into WhatsApp buttons.
+         Auto-renew (RNKAxkAi) was removed on 22 Dec 2026. -->
     <div class="go">
-      <a class="pill solid" href="https://rzp.io/rzp/TxHHo7r" target="_blank" rel="noopener"><span>Join monthly</span></a>
-      <a class="pill solid" href="https://rzp.io/rzp/RNKAxkAi" target="_blank" rel="noopener"><span>Join with auto-renew</span></a>
+      <a class="pill solid" data-club="join" href="https://rzp.io/rzp/TxHHo7r" target="_blank" rel="noopener"><span>Join monthly</span></a>
     </div>
+    <p class="note" data-club-note>Enrolment opens on the 1st and 2nd of every month.</p>
     <p class="note"><a href="/gift-meditation" style="color:inherit">Or gift a month to someone you love</a></p>
   </div>
 
@@ -144,14 +146,7 @@
         <b>Monthly</b>
         <div class="amt">&#8377;1,198</div>
         <p>A one-time payment that covers one month. Pay again whenever you want to continue.</p>
-        <a class="pill solid" href="https://rzp.io/rzp/TxHHo7r" target="_blank" rel="noopener"><span>Join monthly</span></a>
-      </div>
-      <div class="plan">
-        <b>Auto-renew</b>
-        <div class="amt">&#8377;1,198/month</div>
-        <p>A subscription. &#8377;1,198 is charged on the day you join, then on the same date
-        every month until you cancel.</p>
-        <a class="pill solid" href="https://rzp.io/rzp/RNKAxkAi" target="_blank" rel="noopener"><span>Join with auto-renew</span></a>
+        <a class="pill solid" data-club="join" href="https://rzp.io/rzp/TxHHo7r" target="_blank" rel="noopener"><span>Join monthly</span></a>
       </div>
       <!-- Gift voucher: Razorpay page Giftmeditation, ₹1,198, given by Devika
            on 17 Dec 2026 (golden rule 1). That page's
@@ -163,15 +158,16 @@
         <p>A one-month voucher to give to someone you love, or to yourself. You get a voucher to
         personalise and send straight after paying. Valid for 3 months, and their month starts the
         day they join.</p>
-        <a class="pill solid" data-gift href="https://rzp.io/rzp/Giftmeditation" target="_blank" rel="noopener"><span>Gift a month</span></a>
+        <a class="pill solid" data-gift data-club="gift" href="https://rzp.io/rzp/Giftmeditation" target="_blank" rel="noopener"><span>Gift a month</span></a>
       </div>
     </div>
+    <p class="note" data-club-note style="text-align:center">Enrolment opens on the 1st and 2nd of every month.</p>
   </section>
 
   <section>
     <h2>How to join</h2>
     <ol class="steps">
-      <li>Choose Monthly or Auto-renew and complete your payment.</li>
+      <li>On the 1st or 2nd of the month, tap "Join monthly" and complete your payment. On any other day, message me and I will send you the link when enrolment opens.</li>
       <li>Look out for the confirmation once the payment goes through.</li>
       <li>Join the WhatsApp group from the link you receive. All details and session links are
       shared there, so joining it is essential.</li>
@@ -182,9 +178,9 @@
   <section class="close">
     <p class="lead">Make wellness a reality of your life, not just a conversation starter.</p>
     <div class="go">
-      <a class="pill solid" href="https://rzp.io/rzp/TxHHo7r" target="_blank" rel="noopener"><span>Join monthly</span></a>
-      <a class="pill solid" href="https://rzp.io/rzp/RNKAxkAi" target="_blank" rel="noopener"><span>Join with auto-renew</span></a>
+      <a class="pill solid" data-club="join" href="https://rzp.io/rzp/TxHHo7r" target="_blank" rel="noopener"><span>Join monthly</span></a>
     </div>
+    <p class="note" data-club-note>Enrolment opens on the 1st and 2nd of every month.</p>
   </section>
 
 </div>
@@ -199,5 +195,7 @@
   </div>
 </footer>
 
+<script src="assets/club.js"></script>
+<script>wireClub()</script>
 </body>
 </html>
