@@ -273,7 +273,7 @@ The page tells buyers to wait on the payment page to join the WhatsApp group, i.
 Razorpay page's own success redirect; there is no `products.js` entry for it.
 
 **`energy-meditation.html`** (`/energy-meditation`) is the monthly in-person energy
-meditation series in Chembur that starts in January 2027 (a different theme each month,
+meditation series in Chembur that starts in January 2027 (photo: `images/events/energy-meditation-group.webp`, Devika leading a group, chosen from her own photos on 24 Dec 2026) (a different theme each month,
 science and spirituality, the theta brainwave state). It holds the next session: first,
 "Chakra Balancing, Healing and Meditation on the New Moon", Fri 8 Jan 2027, 7 to 8 PM,
 ₹2,400. Update the page for each new month rather than making a new one, so the link stays
