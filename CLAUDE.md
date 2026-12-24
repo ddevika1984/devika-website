@@ -277,8 +277,8 @@ meditation series in Chembur that starts in January 2027 (photo: `images/events/
 science and spirituality, the theta brainwave state). It holds the next session: first,
 "Chakra Balancing, Healing and Meditation on the New Moon", Fri 8 Jan 2027, 7 to 8 PM,
 ₹2,400. Update the page for each new month rather than making a new one, so the link stays
-the same. No payment link had been given as of 24 Dec 2026, so its buttons default to a
-WhatsApp message; the Events sheet row whose Page is `energy-meditation` overrides that with
+the same. Its buttons default to `https://pages.razorpay.com/Chakrabalancing` (given 24 Dec
+2026, a payment link, golden rule 1; its amount not confirmed from here); the Events sheet row whose Page is `energy-meditation` overrides that with
 its Offline Link, Link or Online Link, and its Price overrides the ₹2,400.
 
 **Guides work the same way.** The Guides sheet has its own optional **Page** column; a
