@@ -272,6 +272,15 @@ price, **₹3,000**, is written in the page. Its buttons default to
 The page tells buyers to wait on the payment page to join the WhatsApp group, i.e. the
 Razorpay page's own success redirect; there is no `products.js` entry for it.
 
+**`energy-meditation.html`** (`/energy-meditation`) is the monthly in-person energy
+meditation series in Chembur that starts in January 2027 (a different theme each month,
+science and spirituality, the theta brainwave state). It holds the next session: first,
+"Chakra Balancing, Healing and Meditation on the New Moon", Fri 8 Jan 2027, 7 to 8 PM,
+₹2,400. Update the page for each new month rather than making a new one, so the link stays
+the same. No payment link had been given as of 24 Dec 2026, so its buttons default to a
+WhatsApp message; the Events sheet row whose Page is `energy-meditation` overrides that with
+its Offline Link, Link or Online Link, and its Price overrides the ₹2,400.
+
 **Guides work the same way.** The Guides sheet has its own optional **Page** column; a
 guide row with one links there from the homepage list (the whole row is clickable) and
 from `guide.html`, instead of to the generic guide page. `navratri-guide.html`
